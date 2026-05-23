@@ -1,0 +1,475 @@
+<!-- SAVE THIS FILE AS index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Anshul ❤️</title>
+
+  <!-- React -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      overflow-x:hidden;
+      background:#040014;
+      color:white;
+    }
+
+    #root{
+      width:100%;
+      min-height:100vh;
+    }
+
+    .container{
+      position:relative;
+      width:100%;
+      min-height:100vh;
+      overflow:hidden;
+      background:
+      radial-gradient(circle at top left,#ff0080 0%,transparent 30%),
+      radial-gradient(circle at bottom right,#7c3aed 0%,transparent 30%),
+      linear-gradient(135deg,#020617,#0f172a,#1e1b4b);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+    }
+
+    /* AI Background Glow */
+    .aiGlow{
+      position:absolute;
+      width:700px;
+      height:700px;
+      border-radius:50%;
+      background:rgba(255,0,128,0.2);
+      filter:blur(120px);
+      animation:glowMove 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes glowMove{
+      0%{
+        transform:translate(-200px,-100px);
+      }
+      100%{
+        transform:translate(200px,100px);
+      }
+    }
+
+    /* Floating Hearts */
+    .heart{
+      position:absolute;
+      color:#ff4d88;
+      animation:floatHeart linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes floatHeart{
+      0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+      }
+      50%{
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-20vh) scale(1.5);
+        opacity:0;
+      }
+    }
+
+    /* 3D Rotating Ring */
+    .ring{
+      position:absolute;
+      width:500px;
+      height:500px;
+      border:2px solid rgba(255,255,255,0.08);
+      border-radius:50%;
+      animation:rotate3d 15s linear infinite;
+      transform-style:preserve-3d;
+    }
+
+    @keyframes rotate3d{
+      from{
+        transform:rotateX(70deg) rotateZ(0deg);
+      }
+      to{
+        transform:rotateX(70deg) rotateZ(360deg);
+      }
+    }
+
+    /* Glass Card */
+    .card{
+      position:relative;
+      z-index:5;
+      width:90%;
+      max-width:950px;
+      padding:50px;
+      border-radius:35px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 0 60px rgba(255,0,128,0.3);
+      text-align:center;
+      animation:fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .title{
+      font-size:4rem;
+      font-weight:800;
+      background:linear-gradient(to right,#ff4d88,#ffd6ec);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:20px;
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.03);}
+      100%{transform:scale(1);}
+    }
+
+    .subtitle{
+      color:#fbcfe8;
+      font-size:1.4rem;
+      margin-bottom:35px;
+    }
+
+    .message{
+      line-height:2;
+      font-size:1.1rem;
+      color:#f8fafc;
+      margin-top:20px;
+    }
+
+    .love{
+      margin-top:30px;
+      font-size:2rem;
+      color:#ff4d88;
+      animation:heartbeat 1.3s infinite;
+    }
+
+    @keyframes heartbeat{
+      0%{transform:scale(1);}
+      25%{transform:scale(1.2);}
+      50%{transform:scale(1);}
+      75%{transform:scale(1.2);}
+      100%{transform:scale(1);}
+    }
+
+    /* Slideshow */
+    .slideshow{
+      margin-top:40px;
+      width:100%;
+      max-width:600px;
+      height:350px;
+      position:relative;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 0 30px rgba(255,0,128,0.4);
+    }
+
+    .slide{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      animation:zoom 8s infinite;
+    }
+
+    @keyframes zoom{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.08);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* Button */
+    .btn{
+      margin-top:35px;
+      padding:16px 40px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(to right,#ff0080,#7c3aed);
+      color:white;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(255,0,128,0.5);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 40px rgba(255,0,128,0.8);
+    }
+
+    .popup{
+      margin-top:25px;
+      font-size:1.3rem;
+      color:#ffe4f1;
+      animation:fadeIn 1s ease;
+    }
+
+    /* Music Button */
+    .musicBtn{
+      position:fixed;
+      top:20px;
+      right:20px;
+      z-index:50;
+      border:none;
+      padding:14px 22px;
+      border-radius:50px;
+      background:rgba(255,255,255,0.15);
+      color:white;
+      backdrop-filter:blur(10px);
+      cursor:pointer;
+      font-size:1rem;
+      transition:0.3s;
+    }
+
+    .musicBtn:hover{
+      transform:scale(1.08);
+      background:rgba(255,255,255,0.25);
+    }
+
+    @media(max-width:768px){
+
+      .title{
+        font-size:2.5rem;
+      }
+
+      .card{
+        padding:30px;
+      }
+
+      .slideshow{
+        height:250px;
+      }
+
+      .message{
+        font-size:1rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function FloatingHearts(){
+
+  const hearts = Array.from({length:35});
+
+  return(
+    <>
+      {hearts.map((_,i)=>(
+        <div
+          key={i}
+          className="heart"
+          style={{
+            left:Math.random()*100+"vw",
+            fontSize:(15+Math.random()*30)+"px",
+            animationDuration:(5+Math.random()*6)+"s",
+            animationDelay:(Math.random()*5)+"s"
+          }}
+        >
+          ❤️
+        </div>
+      ))}
+    </>
+  )
+}
+
+function App(){
+
+  const [showMessage,setShowMessage] = React.useState(false);
+  const [playing,setPlaying] = React.useState(false);
+
+  const audioRef = React.useRef(null);
+
+  const images = [
+    "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1200",
+    "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1200",
+    "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200",
+    "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200"
+  ];
+
+  const [index,setIndex] = React.useState(0);
+
+  React.useEffect(()=>{
+
+    const interval = setInterval(()=>{
+
+      setIndex((prev)=>(prev+1)%images.length);
+
+    },4000);
+
+    return ()=>clearInterval(interval);
+
+  },[]);
+
+  const toggleMusic = ()=>{
+
+    if(!playing){
+
+      audioRef.current.play();
+      setPlaying(true);
+
+    }else{
+
+      audioRef.current.pause();
+      setPlaying(false);
+
+    }
+
+  }
+
+  return(
+
+    <div className="container">
+
+      <div className="aiGlow"></div>
+
+      <div className="ring"></div>
+
+      <FloatingHearts/>
+
+      <!-- MUSIC -->
+      <audio
+        ref={audioRef}
+        loop
+        src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"
+      />
+
+      <button className="musicBtn" onClick={toggleMusic}>
+        {playing ? "⏸ Pause Music" : "🎵 Play Music"}
+      </button>
+
+      <div className="card">
+
+        <h1 className="title">
+          Happy Birthday Anshul ❤️
+        </h1>
+
+        <div className="subtitle">
+          My Love • My Heart • My Forever ✨
+        </div>
+
+        <div className="message">
+
+          Dear Anshul ❤️<br/><br/>
+
+          Today is the most beautiful day because
+          it gave me YOU.
+
+          <br/><br/>
+
+          You are the light of my life,
+          the peace in my heart,
+          and the smile on my face.
+          Every second with you feels magical,
+          warm,
+          and unforgettable.
+
+          <br/><br/>
+
+          I may not always find perfect words,
+          but one thing is true forever —
+          I love you more deeply than anything in this world.
+
+          <br/><br/>
+
+          Your smile heals me,
+          your voice comforts me,
+          and your love makes my life complete.
+
+          <br/><br/>
+
+          I promise to stand beside you,
+          support you,
+          protect you,
+          and love you endlessly forever. ❤️
+
+          <br/><br/>
+
+          Happy Birthday My Princess 👑✨
+
+        </div>
+
+        <div className="love">
+          I LOVE YOU SO MUCH 💖
+        </div>
+
+        <!-- PHOTO SLIDESHOW -->
+        <div className="slideshow">
+
+          <img
+            src={images[index]}
+            className="slide"
+          />
+
+        </div>
+
+        <button
+          className="btn"
+          onClick={()=>setShowMessage(true)}
+        >
+          Click For Surprise 🎁
+        </button>
+
+        {
+          showMessage &&
+          <div className="popup">
+            ✨ You are the best thing that ever happened to me ✨
+          </div>
+        }
+
+      </div>
+
+    </div>
+
+  )
+
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>)
+
+</script>
+
+</body>
+</html>
